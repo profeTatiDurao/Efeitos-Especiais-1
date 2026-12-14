@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Simulador Web: Gradiente, Brilho ::before e Bolhas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="brand">
+            <i class="fas fa-code"></i>
+            <span>Simulador Dev Front-End</span>
+        </div>
+        <nav class="tabs" id="activityTabs">
+            <button class="tab-btn active" data-target="act1">1. Gradiente</button>
+            <button class="tab-btn" data-target="act2">2. Brilho ::before</button>
+            <button class="tab-btn" data-target="act3">3. Bolhas JS</button>
+        </nav>
+    </header>
+
+    <main class="workspace">
+        <!-- BANNER DE CORREÇÃO (APARECE QUANDO O PROFESSOR ABRE O LINK DO ALUNO) -->
+        <section class="teacher-report" id="teacherReport" style="display: none;"></section>
+
+        <!-- ATIVIDADE 1: GRADIENTE ANIMADO -->
+        <section class="activity-panel active" id="act1">
+            <div class="instructions">
+                <h2><i class="fas fa-palette"></i> Atividade 1: Fundo Gradiente Animado</h2>
+                <p>Arraste com o dedo (ou mouse) os blocos de CSS para os espaços vazios e dê vida ao fundo da Hero Section.</p>
+            </div>
+
+            <div class="simulator-grid">
+                <div class="preview-box">
+                    <span class="badge">Preview ao Vivo</span>
+                    <div class="sim-hero">
+                        <div class="sim-hero-bg" id="simBg1"></div>
+                        <div class="sim-content">
+                            <h3>Animações & Efeitos</h3>
+                            <p>Monte o CSS para ativar o gradiente!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-box">
+                    <div class="code-window">
+                        <div class="window-header"><span>style.css</span></div>
+                        <pre class="code-area"><code>.hero-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  <span class="drop-zone" data-accept="grad-color" data-act="1">Solte o linear-gradient aqui</span>
+  <span class="drop-zone" data-accept="grad-size" data-act="1">Solte o zoom do fundo aqui</span>
+  <span class="drop-zone" data-accept="grad-anim" data-act="1">Solte a animação aqui</span>
+}</code></pre>
+                    </div>
+
+                    <div class="pieces-bank">
+                        <div class="drag-piece" data-id="grad-anim">animation: gradientShift 6s ease infinite;</div>
+                        <div class="drag-piece" data-id="grad-color">background: linear-gradient(45deg, #6a11cb, #2575fc, #ff416c);</div>
+                        <div class="drag-piece" data-id="grad-size">background-size: 200% 200%;</div>
+                    </div>
+                    <div class="status-bar" id="status1">Progresso: 0 / 3 blocos encaixados</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATIVIDADE 2: EFEITO DE BRILHO / VIDRO COM ::BEFORE -->
+        <section class="activity-panel" id="act2">
+            <div class="instructions">
+                <h2><i class="fas fa-wand-magic-sparkles"></i> Atividade 2: Efeito de Brilho no Botão (::before)</h2>
+                <p>Monte o pseudo-elemento <code>.cta-button::before</code> para criar a faixa de reflexo que atravessa o botão ao passar o mouse ou tocar nele.</p>
+            </div>
+
+            <div class="simulator-grid">
+                <div class="preview-box">
+                    <span class="badge">Preview ao Vivo (Passe o mouse ou toque no botão)</span>
+                    <div class="sim-hero">
+                        <div class="sim-hero-bg active-bg"></div>
+                        <div class="sim-content">
+                            <button type="button" class="sim-cta-button" id="simBtn2">Explorar Animações</button>
+                            <p class="hint-text" id="btnHint2">Complete o ::before e toque no botão para testar o brilho!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-box">
+                    <div class="code-window">
+                        <div class="window-header"><span>style.css — Pseudo-elemento ::before</span></div>
+                        <pre class="code-area"><code>.cta-button {
+  position: relative;
+  <span class="drop-zone" data-accept="btn-overflow" data-act="2">1. Esconder brilho fora do botão</span>
+}
+
+.cta-button::before {
+  <span class="drop-zone" data-accept="btn-content" data-act="2">2. Obrigatório para criar pseudo-elemento</span>
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  <span class="drop-zone" data-accept="btn-shine" data-act="2">3. Criar faixa de brilho transparente</span>
+  transition: left 0.7s;
+}</code></pre>
+                    </div>
+
+                    <div class="pieces-bank">
+                        <div class="drag-piece" data-id="btn-shine">background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);</div>
+                        <div class="drag-piece" data-id="btn-overflow">overflow: hidden;</div>
+                        <div class="drag-piece" data-id="btn-content">content: '';</div>
+                    </div>
+                    <div class="status-bar" id="status2">Progresso: 0 / 3 blocos encaixados</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATIVIDADE 3: GERADOR DE BOLHAS COM JAVASCRIPT -->
+        <section class="activity-panel" id="act3">
+            <div class="instructions">
+                <h2><i class="fas fa-soap"></i> Atividade 3: Gerador de Bolhas Flutuantes (JS)</h2>
+                <p>Complete o loop <code>for</code> do arquivo <code>style.js</code> para criar e lançar 15 bolhas aleatórias na tela.</p>
+            </div>
+
+            <div class="simulator-grid">
+                <div class="preview-box">
+                    <span class="badge">Preview ao Vivo</span>
+                    <div class="sim-hero">
+                        <div class="sim-hero-bg active-bg"></div>
+                        <div class="floating-elements" id="simBubbles3"></div>
+                        <div class="sim-content">
+                            <h3>Fundo Interativo</h3>
+                            <p id="bubbleMsg3">Aguardando código JavaScript...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-box">
+                    <div class="code-window">
+                        <div class="window-header"><span>style.js</span></div>
+                        <pre class="code-area"><code>for (let i = 0; i &lt; 15; i++) {
+  <span class="drop-zone" data-accept="js-create" data-act="3">1. Criar elemento div</span>
+  element.classList.add('floating-element');
+  <span class="drop-zone" data-accept="js-size" data-act="3">2. Calcular tamanho aleatório</span>
+  element.style.width = `${size}px`;
+  element.style.height = `${size}px`;
+  <span class="drop-zone" data-accept="js-append" data-act="3">3. Adicionar na tela</span>
+}</code></pre>
+                    </div>
+
+                    <div class="pieces-bank">
+                        <div class="drag-piece" data-id="js-append">container.appendChild(element);</div>
+                        <div class="drag-piece" data-id="js-create">let element = document.createElement('div');</div>
+                        <div class="drag-piece" data-id="js-size">let size = Math.random() * 60 + 20;</div>
+                    </div>
+                    <div class="status-bar" id="status3">Progresso: 0 / 3 blocos encaixados</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAIXA DE ENTREGA E GERADOR DE LINK -->
+        <section class="submission-box">
+            <h3><i class="fas fa-inbox"></i> Finalizar e Gerar Link de Entrega</h3>
+            <p>Digite seu nome e clique no botão abaixo para gerar o link comprovando o que você completou na atividade:</p>
+
+            <div class="submission-form">
+                <input type="text" id="studentName" placeholder="Digite seu nome completo..." autocomplete="off">
+                <button type="button" id="generateLinkBtn" class="btn-generate">
+                    <i class="fas fa-link"></i> Gerar Link de Entrega
+                </button>
+            </div>
+
+            <div class="generated-result" id="generatedResult" style="display: none;">
+                <p class="result-summary" id="resultSummary"></p>
+                <div class="copy-row">
+                    <input type="text" id="deliveryUrlInput" readonly>
+                    <button type="button" id="copyLinkBtn" class="btn-copy">
+                        <i class="fas fa-copy"></i> Copiar Link
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="feedbackToast"></div>
+
+    <script src="style.js"></script>
+</body>
+</html>
